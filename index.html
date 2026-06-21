@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo vender Contact Center a mis clientes? - West Telco</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <header class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white py-12 px-6 shadow-md relative">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+                <span class="text-indigo-400 font-bold uppercase tracking-wider text-sm">Estrategia Comercial Exclusiva</span>
+                <h1 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight">¿Cómo vender Contact Center a mis clientes?</h1>
+                <p class="text-slate-300 mt-3 text-lg max-w-3xl">Aprende a identificar la herramienta perfecta para cada oportunidad de negocio en tu portafolio, hablemos el idioma de tus clientes y cerremos más ventas juntos.</p>
+            </div>
+            <div class="self-start md:self-center">
+                <img src="WT_Logo_blanco.png" alt="West Telco Logo" class="h-14 w-auto object-contain drop-shadow-md">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 space-y-12">
+
+        <section class="bg-white border border-slate-100 rounded-2xl p-8 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-3">
+                <span class="bg-indigo-100 text-indigo-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">!</span>
+                Nuestra Estrategia de Portafolio: ¿Por qué tenemos tres soluciones?
+            </h2>
+            <p class="text-slate-600 mt-4 leading-relaxed">
+                Ofrecer tres marcas no es redundancia, es tener **cobertura total de mercado**. Un solo tamaño de zapato no le queda a todos tus prospectos. Si solo dominas una plataforma, estarás dejando ir dinero cuando te pidan algo muy específico. Con **Zoom, XCALLY y GoContact**, tienes la solución exacta desde el corporativo que busca simplicidad nativa, hasta el call center masivo que vive de campañas de cobranza outbound y analíticos avanzados.
+            </p>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-8">
+            
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between min-h-[350px]">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Análisis del Mercado en LATAM</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Índice de Potencial de Mercado (1-10) por región y solución.</p>
+                </div>
+                <div class="relative w-full h-64 block">
+                    <canvas id="marketLatamChart" style="display: block; width: 100%; height: 100%;"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between min-h-[350px]">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Alineación con el Tipo de Cliente</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-4">Distribución porcentual de mercado objetivo según la cantidad de agentes.</p>
+                </div>
+                <div class="relative w-full h-64 block">
+                    <canvas id="clientTypeChart" style="display: block; width: 100%; height: 100%;"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-slate-900">Matriz de Calificación Rápida</h2>
+                <span class="text-xs bg-slate-200 text-slate-600 px-3 py-1 rounded-full font-medium">Uso Comercial</span>
+            </div>
+            
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-2xl shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-sm">
+                            <th class="p-4 font-semibold">Criterio</th>
+                            <th class="p-4 font-semibold border-l border-slate-800 bg-cyan-950">Zoom Contact Center</th>
+                            <th class="p-4 font-semibold border-l border-slate-800 bg-emerald-950">XCALLY</th>
+                            <th class="p-4 font-semibold border-l border-slate-800 bg-rose-950">GoContact (Broadvoice)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td class="p-4 font-bold text-slate-900 bg-slate-50">Enfoque Principal</td>
+                            <td class="p-4 border-l border-slate-100">Colaboración Unificada + CX Nativo. Ideal para empresas enfocadas en canales de video y chat integrados.</td>
+                            <td class="p-4 border-l border-slate-100 font-medium text-slate-700">Omnicanalidad robusta, alta flexibilidad, integraciones a la medida y Open API.</td>
+                            <td class="p-4 border-l border-slate-100">Estabilidad para operaciones críticas (BPOs) con IA por voz avanzada nativa.</td>
+                        </tr>
+                        <tr class="bg-slate-50/50">
+                            <td class="p-4 font-bold text-slate-900 bg-slate-50">Cliente Ideal (Tamaño)</td>
+                            <td class="p-4 border-l border-slate-100">Corporativos, PyMEs maduras y Mid-Market que ya operan en el ecosistema de Zoom.</td>
+                            <td class="p-4 border-l border-slate-100">Call centers locales, operaciones medianas y verticales que exigen integrarse a su propio CRM.</td>
+                            <td class="p-4 border-l border-slate-100">Operaciones grandes, BPOs y sectores regulados (Salud, Banca) que buscan reducir navegación IVR.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-bold text-slate-900 bg-slate-50">Fuerza Comercial</td>
+                            <td class="p-4 border-l border-slate-100 text-cyan-700 font-medium">Cero fricción de adopción. Interfaz idéntica a la que el usuario ya conoce.</td>
+                            <td class="p-4 border-l border-slate-100 text-emerald-700 font-medium">Flexibilidad extrema (Single Pane of Glass) y reportes avanzados en tiempo real con Grafana.</td>
+                            <td class="p-4 border-l border-slate-100 text-rose-700 font-medium">IA Conversacional nativa (GoEngage) que incrementa la resolución en el primer contacto.</td>
+                        </tr>
+                        <tr class="bg-slate-50/50">
+                            <td class="p-4 font-bold text-slate-900 bg-slate-50">Cuándo Ofrecerla</td>
+                            <td class="p-4 border-l border-slate-100">Cuando el cliente quiere agilidad, un despliegue rápido y ya cuenta con licencias de Zoom.</td>
+                            <td class="p-4 border-l border-slate-100">Cuando el negocio requiere automatización a través de triggers de base de datos o customizaciones complejas.</td>
+                            <td class="p-4 border-l border-slate-100">Cuando el dolor principal del cliente es la saturación de llamadas y necesita Voice Bots inteligentes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900">Estrategias de Abordaje por Marca</h2>
+            
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-px">
+                <button onclick="switchTab('zoom')" id="btn-zoom" class="tab-btn px-5 py-3 font-semibold text-sm rounded-t-lg transition border-b-2 border-cyan-600 text-cyan-600 bg-cyan-50/50">Zoom Contact Center</button>
+                <button onclick="switchTab('xcally')" id="btn-xcally" class="tab-btn px-5 py-3 font-semibold text-sm rounded-t-lg transition border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100">XCALLY</button>
+                <button onclick="switchTab('gocontact')" id="btn-gocontact" class="tab-btn px-5 py-3 font-semibold text-sm rounded-t-lg transition border-b-2 border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100">GoContact (Broadvoice)</button>
+            </div>
+
+            <div id="tab-zoom" class="tab-content active bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-cyan-900">Playbook: Zoom Contact Center</h3>
+                    <span class="bg-cyan-100 text-cyan-800 text-xs px-3 py-1 rounded-full font-bold">Fácil Adopción & AI</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">¿A quién dirigirse?</h4>
+                        <p class="text-sm text-slate-600"><strong>Director de TI o CIO:</strong> Busca consolidar proveedores de comunicación para reducir costos de licenciamiento.</p>
+                        <p class="text-sm text-slate-600"><strong>Gerente de Operaciones:</strong> Odia las capacitaciones largas. Valora que los agentes usen la misma aplicación de Zoom.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">Preguntas de Oro para Abrir la Venta</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                            <li>"¿Cuántas pestañas o aplicaciones diferentes tiene que abrir tu agente hoy para responder una llamada y ver el chat?"</li>
+                            <li>"Si pudieras unificar tu telefonía corporativa y tu CC en una sola pantalla, ¿cuánto tiempo ahorrarías?"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs text-slate-500 font-bold uppercase">Tip Pro de Venta</p>
+                    <p class="text-sm text-slate-700 mt-1">Si el cliente ya usa Zoom para sus juntas internas, el trato está un 50% cerrado. Véndelo como una extensión natural de sus capacidades actuales.</p>
+                </div>
+            </div>
+
+            <div id="tab-xcally" class="tab-content bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-emerald-900">Playbook: XCALLY</h3>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">Flexibilidad & Integración</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">¿A quién dirigirse?</h4>
+                        <p class="text-sm text-slate-600"><strong>Gerente de Contact Center:</strong> Necesita controlar los estados de los agentes de forma granular, centralizar canales en un <em>Single Pane of Glass</em> y diseñar estrategias de marcado predictivo.</p>
+                        <p class="text-sm text-slate-600"><strong>Administrador de Sistemas / Desarrollador:</strong> Exige APIs abiertas para conectar bases de datos internas.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">Preguntas de Oro para Abrir la Venta</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                            <li>"¿Tu plataforma actual te cobra penalizaciones o te limita cuando quieres integrarla con tu CRM interno?"</li>
+                            <li>"¿Qué tan importante es para tu negocio monitorear métricas segundo a segundo con tableros visuales interactivos estilo Grafana?"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs text-slate-500 font-bold uppercase">Tip Pro de Venta</p>
+                    <p class="text-sm text-slate-700 mt-1">Usa XCALLY cuando el cliente exija trajes a la medida. Apóyate en su potente unificación omnicanal y su motor gráfico de reportes en tiempo real para enganchar al área operativa.</p>
+                </div>
+            </div>
+
+            <div id="tab-gocontact" class="tab-content bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-bold text-rose-900">Playbook: GoContact (Broadvoice)</h3>
+                    <span class="bg-rose-100 text-rose-800 text-xs px-3 py-1 rounded-full font-bold">Eficiencia Masiva & Voz Inteligente</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">¿A quién dirigirse?</h4>
+                        <p class="text-sm text-slate-600"><strong>Director de Experiencia del Cliente (CX):</strong> Evalúa métricas macro como el CSAT y la tasa de resolución en la primera llamada.</p>
+                        <p class="text-sm text-slate-600"><strong>CFO / Director de Finanzas:</strong> Demuestra de forma transparente ahorros operativos drásticos gracias a la automatización por IA.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 uppercase tracking-wide text-xs text-indigo-600">Preguntas de Oro para Abrir la Venta</h4>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                            <li>"¿Qué porcentaje de tu volumen diario se pierde en clientes que cuelgan frustrados por menús infinitos?"</li>
+                            <li>"¿Te interesaría auditar el rendimiento preguntándole a un Analista de IA en lenguaje natural?"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs text-slate-500 font-bold uppercase">Tip Pro de Venta</p>
+                    <p class="text-sm text-slate-700 mt-1">Posiciona con fuerza sus innovaciones de IA nativa: <strong>GoEngage</strong> (voz ultra-fluida) y el <strong>AI Analyst</strong> para directores ocupados.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        <p>© 2026 West Telco. Confidencial para uso interno de Partners Autorizados.</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-cyan-600', 'text-cyan-600', 'bg-cyan-50/50', 'border-emerald-600', 'text-emerald-600', 'bg-emerald-50/50', 'border-rose-600', 'text-rose-600', 'bg-rose-50/50');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+            const currentBtn = document.getElementById('btn-' + tabId);
+            currentBtn.classList.remove('border-transparent', 'text-slate-500');
+            
+            if(tabId === 'zoom') currentBtn.classList.add('border-cyan-600', 'text-cyan-600', 'bg-cyan-50/50');
+            else if(tabId === 'xcally') currentBtn.classList.add('border-emerald-600', 'text-emerald-600', 'bg-emerald-50/50');
+            else if(tabId === 'gocontact') currentBtn.classList.add('border-rose-600', 'text-rose-600', 'bg-rose-50/50');
+        }
+
+        window.addEventListener('load', () => {
+            const colors = {
+                zoom: '#0284c7',    
+                xcally: '#10b981',  
+                gocontact: '#f43f5e'
+            };
+
+            // Gráfica LATAM
+            const ctxLatam = document.getElementById('marketLatamChart').getContext('2d');
+            new Chart(ctxLatam, {
+                type: 'bar',
+                data: {
+                    labels: ['México', 'Brasil', 'Colombia', 'Cono Sur'],
+                    datasets: [
+                        { label: 'Zoom CC', data: [9, 8, 7, 7], backgroundColor: colors.zoom },
+                        { label: 'Xcally', data: [6, 9, 8, 8], backgroundColor: colors.xcally },
+                        { label: 'GoContact', data: [8, 7, 9, 9], backgroundColor: colors.gocontact }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { min: 0, max: 10 } }
+                }
+            });
+
+            // Gráfica Tipo de Cliente
+            const ctxClient = document.getElementById('clientTypeChart').getContext('2d');
+            new Chart(ctxClient, {
+                type: 'bar',
+                data: {
+                    labels: ['Zoom CC', 'Xcally', 'GoContact'],
+                    datasets: [
+                        { label: 'PyME (1-25 Agentes)', data: [40, 10, 50], backgroundColor: '#fbbf24' },
+                        { label: 'Mid-Market (26-200 Agentes)', data: [50, 40, 45], backgroundColor: colors.zoom },
+                        { label: 'Enterprise (>200 Agentes)', data: [10, 50, 5], backgroundColor: '#1e293b' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true },
+                        y: { stacked: true, min: 0, max: 100, ticks: { callback: value => value + '%' } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
